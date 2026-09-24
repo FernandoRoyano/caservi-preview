@@ -1,5 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /gracias.html
-
-Sitemap: https://caservi.es/sitemap.xml
+Disallow: /
