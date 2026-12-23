@@ -203,31 +203,63 @@
 
     <main id="main-content">
         <section class="hero" id="inicio" aria-labelledby="hero-title">
-            <img class="hero-photo" src="img/instalaciones-termicas-1200.webp" srcset="img/instalaciones-termicas-640.webp 640w, img/instalaciones-termicas-800.webp 800w, img/instalaciones-termicas-1200.webp 1200w" sizes="(max-width: 640px) 100vw, 65vw" width="1200" height="800" alt="Técnico con casco revisando una caldera mural" fetchpriority="high">
             <div class="wrap">
                 <div class="hero-copy">
-                    <span class="eyebrow">Caservi Mantenimientos Generales</span>
-                    <h1 class="hero-title" id="hero-title">Instalaciones y<br>mantenimiento<br><span>en Madrid.</span></h1>
-                    <p class="hero-lead">Calefacción, climatización, electricidad y reformas para comunidades, empresas y particulares.</p>
+                    <span class="eyebrow">Mantenimiento integral en Madrid</span>
+                    <h1 class="hero-title" id="hero-title">Un edificio.<br><span>Un equipo.</span></h1>
+                    <p class="hero-lead">Instalamos, mantenemos y reformamos tu edificio. Desde la sala de calderas hasta el último enchufe.</p>
                     <div class="hero-actions">
                         <a href="#contacto" class="btn btn-primary">Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg></a>
                         <a href="#servicios" class="btn btn-on-dark">Ver servicios <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg></a>
                     </div>
                 </div>
-                <div class="gallery" hidden>
-                    <a href="servicios/instalaciones-termicas.html" aria-live="polite">Instalaciones térmicas</a>
-                    <button type="button" aria-label="Servicio anterior"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg></button>
-                    <button type="button" aria-label="Servicio siguiente"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg></button>
-                </div>
+                <nav class="building" aria-label="Explorar las instalaciones del edificio">
+                    <img src="img/edificio-1320.webp" srcset="img/edificio-660.webp 660w, img/edificio-1320.webp 1320w" sizes="(max-width: 760px) 90vw, (max-width: 1350px) 46vw, 610px" width="660" height="600" alt="Vista en sección de las instalaciones de un edificio de oficinas" fetchpriority="high">
+                    <a class="node roof" href="servicios/climatizacion.html">Climatización</a>
+                    <a class="node office" href="servicios/reformas-integrales.html">Reformas</a>
+                    <a class="node power" href="servicios/electricidad-baja-tension.html">Electricidad</a>
+                    <a class="node boiler" href="servicios/instalaciones-termicas.html">Calefacción</a>
+                </nav>
             </div>
         </section>
 
         <section class="section section-alt" id="servicios" aria-labelledby="servicios-title">
             <div class="wrap">
-                <h2 class="section-title" id="servicios-title">Nuestros servicios</h2>
+                <div class="services-heading">
+                    <h2 class="section-title" id="servicios-title">Nuestros servicios</h2>
+                    <button class="guide-open" type="button" aria-haspopup="dialog" aria-controls="guide" hidden>
+                        ¿Qué servicio necesito?
+                        <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg>
+                    </button>
+                </div>
+                <dialog id="guide" aria-labelledby="guide-title">
+                    <button type="button" class="guide-close" aria-label="Cerrar guía">
+                        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                    </button>
+                    <div class="guide-choices">
+                        <span class="eyebrow">Guía de servicios</span>
+                        <h2 id="guide-title" tabindex="-1" autofocus>¿Qué necesitas resolver?</h2>
+                        <button type="button" data-service="instalaciones-termicas">Falla la calefacción o el agua caliente</button>
+                        <button type="button" data-service="climatizacion">Quiero instalar o revisar el aire acondicionado</button>
+                        <button type="button" data-service="electricidad-baja-tension">Tengo cortes de luz o problemas de alumbrado</button>
+                        <button type="button" data-service="reformas-integrales">Necesito una reforma o un arreglo de fontanería</button>
+                        <button type="button" data-service="suministros">Busco materiales o repuestos</button>
+                        <button type="button" data-service="otro">Quiero un plan de mantenimiento para varias instalaciones</button>
+                        <a href="#contacto">Mi caso es distinto</a>
+                    </div>
+                    <div class="guide-result" hidden>
+                        <span class="eyebrow">Servicio recomendado</span>
+                        <h2 tabindex="-1" id="recommendation"></h2>
+                        <p></p>
+                        <a class="guide-service"></a>
+                        <a class="btn btn-primary" href="#contacto">Preparar mi consulta <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg></a>
+                        <button type="button" class="guide-back">Cambiar mi respuesta</button>
+                    </div>
+                </dialog>
                 <ul class="services-grid">
                     <li>
-                        <a class="svc" href="servicios/instalaciones-termicas.html" data-photo="instalaciones-termicas">
+                        <a class="svc" href="servicios/instalaciones-termicas.html">
+                            <img src="img/instalaciones-termicas-640.webp" srcset="img/instalaciones-termicas-640.webp 640w, img/instalaciones-termicas-800.webp 800w, img/instalaciones-termicas-1200.webp 1200w" sizes="(max-width: 640px) 90vw, (max-width: 1000px) 50vw, 31vw" alt="" width="640" height="427" loading="lazy" decoding="async">
                             <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-heat"></use></svg>
                             <h3>Instalaciones térmicas</h3>
                             <p>Calefacción, calderas y agua caliente sanitaria en edificios.</p>
@@ -235,7 +267,8 @@
                         </a>
                     </li>
                     <li>
-                        <a class="svc" href="servicios/climatizacion.html" data-photo="climatizacion">
+                        <a class="svc" href="servicios/climatizacion.html">
+                            <img src="img/climatizacion-640.webp" srcset="img/climatizacion-640.webp 640w, img/climatizacion-800.webp 800w, img/climatizacion-1200.webp 1200w" sizes="(max-width: 640px) 90vw, (max-width: 1000px) 50vw, 31vw" alt="" width="640" height="427" loading="lazy" decoding="async">
                             <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-air"></use></svg>
                             <h3>Climatización</h3>
                             <p>Aire acondicionado y ventilación para oficinas, locales y viviendas.</p>
@@ -243,7 +276,8 @@
                         </a>
                     </li>
                     <li>
-                        <a class="svc" href="servicios/electricidad-baja-tension.html" data-photo="electricidad-baja-tension">
+                        <a class="svc" href="servicios/electricidad-baja-tension.html">
+                            <img src="img/electricidad-baja-tension-640.webp" srcset="img/electricidad-baja-tension-640.webp 640w, img/electricidad-baja-tension-800.webp 800w, img/electricidad-baja-tension-1200.webp 1200w" sizes="(max-width: 640px) 90vw, (max-width: 1000px) 50vw, 31vw" alt="" width="640" height="427" loading="lazy" decoding="async">
                             <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-power"></use></svg>
                             <h3>Electricidad y baja tensión</h3>
                             <p>Líneas, cuadros eléctricos y alumbrado de edificios y locales.</p>
@@ -251,15 +285,17 @@
                         </a>
                     </li>
                     <li>
-                        <a class="svc" href="servicios/reformas-integrales.html" data-photo="reformas-tabiqueria">
+                        <a class="svc" href="servicios/reformas-integrales.html">
+                            <img src="img/reformas-tabiqueria-640.webp" srcset="img/reformas-tabiqueria-640.webp 640w, img/reformas-tabiqueria-800.webp 800w, img/reformas-tabiqueria-1200.webp 1200w" sizes="(max-width: 640px) 90vw, (max-width: 1000px) 50vw, 45vw" alt="" width="640" height="427" loading="lazy" decoding="async">
                             <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-build"></use></svg>
                             <h3>Reformas integrales</h3>
-                            <p>Albañilería, pintura, fontanería, aluminio y cerrajería, coordinadas por un solo responsable.</p>
+                            <p>Albañilería, pintura, fontanería y cerrajería con un solo responsable.</p>
                             <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg>
                         </a>
                     </li>
                     <li>
-                        <a class="svc" href="servicios/suministros.html" data-photo="material-electrico">
+                        <a class="svc" href="servicios/suministros.html">
+                            <img src="img/material-electrico-640.webp" srcset="img/material-electrico-640.webp 640w, img/material-electrico-800.webp 800w, img/material-electrico-1200.webp 1200w" sizes="(max-width: 640px) 90vw, (max-width: 1000px) 50vw, 45vw" alt="" width="640" height="427" loading="lazy" decoding="async">
                             <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-box"></use></svg>
                             <h3>Suministros</h3>
                             <p>Material eléctrico, de fontanería, climatización, ferretería y limpieza.</p>
@@ -274,8 +310,8 @@
             <div class="wrap">
                 <div class="section-head">
                     <span class="label">Por qué Caservi</span>
-                    <h2 class="section-title" id="empresa-title">Una empresa para todas las instalaciones del edificio</h2>
-                    <p class="section-intro">Coordinar a un calefactor, un electricista y un albañil lleva tiempo. Con nosotros hablas con una sola persona.</p>
+                    <h2 class="section-title" id="empresa-title">Tú nos cuentas la idea. Nosotros coordinamos los oficios.</h2>
+                    <p class="section-intro">Si una reforma requiere mover radiadores, cambiar enchufes y reparar paredes, coordinamos los tres trabajos. Tendrás un único interlocutor.</p>
                 </div>
                 <div class="reasons">
                     <div class="reason reveal">
@@ -320,6 +356,16 @@
                     <li class="step reveal"><h3>Presupuesto por partidas</h3><p>Sabes qué incluye cada partida y cuánto cuesta antes de empezar.</p></li>
                     <li class="step reveal"><h3>Ejecución y mantenimiento</h3><p>Hacemos el trabajo con un responsable asignado y, si lo necesitas, programamos el mantenimiento preventivo.</p></li>
                 </ol>
+                <aside class="worksheet" aria-labelledby="worksheet-title">
+                    <div>
+                        <h3 id="worksheet-title">¿Administras una comunidad?</h3>
+                        <p>Reúne las instalaciones, las incidencias y las fechas de revisión en una ficha rellenable para la próxima junta.</p>
+                    </div>
+                    <a class="btn btn-outline" href="ficha-mantenimiento-caservi.pdf" download>
+                        <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-file"></use></svg>
+                        Descargar ficha (PDF)
+                    </a>
+                </aside>
             </div>
         </section>
 

@@ -118,31 +118,72 @@
     };
 
     // ===========================================
-    // Galería manual: solo se descarga la foto solicitada.
-    // ===========================================
-    const Gallery = {
-        init() {
-            const controls = $('.gallery');
-            if (!controls) return;
-            const photos = $$('.svc');
-            const img = $('.hero-photo');
-            const caption = $('a', controls);
-            let index = 0;
-            controls.hidden = false;
-            $$('button', controls).forEach((button, direction) => {
-                button.addEventListener('click', () => {
-                    index = (index + (direction ? 1 : -1) + photos.length) % photos.length;
-                    const card = photos[index];
-                    const path = `img/${card.dataset.photo}`;
-                    img.srcset = [640, 800, 1200].map(w => `${path}-${w}.webp ${w}w`).join(', ');
-                    img.src = `${path}-1200.webp`;
-                    img.alt = '';
-                    caption.href = card.href;
-                    caption.textContent = $('h3', card).textContent;
-                });
-            });
-        }
+    // Las mismas indicaciones sirven en la guía y en las seis páginas con formulario.
+    const serviceHints = {
+        'instalaciones-termicas': 'Indica si la caldera es individual o comunitaria, qué falla y desde cuándo. Si ves un código de error, inclúyelo.',
+        climatizacion: 'Cuéntanos cuántas estancias hay, su superficie aproximada y si ya tienes equipos instalados.',
+        'electricidad-baja-tension': 'Indica qué zonas se quedan sin luz, con qué frecuencia y si coincide con el uso de algún equipo.',
+        'reformas-integrales': 'Describe las zonas que quieres renovar, los trabajos que necesitas y las fechas que tienes en mente.',
+        suministros: 'Indica el tipo de material, la cantidad y, si la conoces, la referencia o marca del producto.',
+        otro: 'Cuéntanos qué tipo de edificio es, en qué municipio está y qué instalaciones necesitan atención.'
     };
+
+    function initGuide(select, message) {
+        const dialog = $('#guide');
+        if (!dialog?.showModal) return;
+        const open = $('.guide-open');
+        const choices = $('.guide-choices', dialog);
+        const result = $('.guide-result', dialog);
+        const heading = $('#recommendation');
+        let selected;
+        let previousDraft = '';
+
+        function reset() {
+            choices.hidden = false;
+            result.hidden = true;
+            dialog.setAttribute('aria-labelledby', 'guide-title');
+        }
+
+        open.hidden = false;
+        open.addEventListener('click', () => {
+            reset();
+            dialog.showModal();
+        });
+        $('.guide-close', dialog).addEventListener('click', () => dialog.close());
+        $('.guide-back', dialog).addEventListener('click', () => {
+            reset();
+            selected.focus();
+        });
+        $$('[data-service]', choices).forEach(button => {
+            button.addEventListener('click', () => {
+                selected = button;
+                const key = button.dataset.service;
+                const card = $(`.svc[href="servicios/${key}.html"]`);
+                heading.textContent = card ? $('h3', card).textContent : 'Mantenimiento integral';
+                $('p', result).textContent = serviceHints[key];
+                const link = $('.guide-service', result);
+                link.href = card ? card.href : '#empresa';
+                link.textContent = card ? 'Ver qué incluye el servicio' : 'Cómo coordinamos los trabajos';
+                choices.hidden = true;
+                result.hidden = false;
+                dialog.setAttribute('aria-labelledby', heading.id);
+                heading.focus();
+            });
+        });
+        $('a.btn', result).addEventListener('click', () => {
+            select.value = selected.dataset.service;
+            select.dispatchEvent(new Event('input'));
+            if (!message.value.trim() || message.value === previousDraft) {
+                previousDraft = selected.textContent + '. ';
+                message.value = previousDraft;
+                message.dispatchEvent(new Event('input'));
+            }
+        });
+        dialog.addEventListener('click', event => {
+            const link = event.target.closest('a');
+            if (link && !event.ctrlKey && !event.metaKey) dialog.close();
+        });
+    }
 
     const Reveal = {
         init() {
@@ -191,6 +232,20 @@
             form.setAttribute('novalidate', '');
 
             const fields = $$('[required]', form);
+            const select = $('#servicio', form);
+            const message = $('#mensaje', form);
+            const hint = document.createElement('p');
+            hint.id = 'message-hint';
+            hint.setAttribute('aria-live', 'polite');
+            message.before(hint);
+            message.setAttribute('aria-describedby', 'message-hint mensaje-error');
+            const updateHint = () => {
+                hint.textContent = serviceHints[select.value] || '';
+                hint.hidden = !hint.textContent;
+            };
+            select.addEventListener('input', updateHint);
+            updateHint();
+            initGuide(select, message);
 
             fields.forEach(field => {
                 field.addEventListener('blur', () => this.validate(field));
@@ -321,7 +376,6 @@
         Header.init();
         MobileMenu.init();
         ActiveLink.init();
-        Gallery.init();
         Reveal.init();
         ContactForm.init();
         MapFacade.init();
