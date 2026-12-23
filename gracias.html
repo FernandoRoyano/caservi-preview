@@ -8,7 +8,7 @@
     <title>Solicitud enviada | Caservi</title>
     <meta name="description" content="Hemos recibido tu solicitud de presupuesto.">
     <link rel="canonical" href="https://caservi.es/gracias.html">
-    <meta name="theme-color" content="#1B2124">
+    <meta name="theme-color" content="#FFFFFF">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
@@ -26,22 +26,10 @@
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
-    
 </head>
 
 <body>
     <a href="#main-content" class="skip-link">Saltar al contenido</a>
-
-    <div class="topbar">
-        <div class="wrap">
-            <span>C/ Manuel Maroto 62, bajo · 28053 Madrid</span>
-            <div class="topbar-contact">
-                <!-- TODO(Caservi): teléfono real -->
-                <a href="tel:+34TELEFONO"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-phone"></use></svg>[TELÉFONO]</a>
-                <a href="mailto:caservi@caservi.es"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-mail"></use></svg>caservi@caservi.es</a>
-            </div>
-        </div>
-    </div>
 
     <header class="header" id="header">
         <div class="wrap">
@@ -57,12 +45,13 @@
 
                 <div class="nav-menu" id="navMenu">
                     <ul class="nav-list">
+                        <li><a href="index.html" class="nav-link">Inicio</a></li>
                         <li><a href="index.html#servicios" class="nav-link">Servicios</a></li>
                         <li><a href="index.html#empresa" class="nav-link">Empresa</a></li>
                         <li><a href="index.html#certificaciones" class="nav-link">Certificaciones</a></li>
                         <li><a href="index.html#contacto" class="nav-link">Contacto</a></li>
                     </ul>
-                    <a href="index.html#contacto" class="btn btn-primary">Pedir presupuesto</a>
+                    <a href="index.html#contacto" class="btn btn-primary">Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-arrow"></use></svg></a>
                 </div>
             </nav>
         </div>
@@ -73,10 +62,9 @@
             <div class="plate">
                 <span class="label">Solicitud enviada</span>
                 <h1>Hemos recibido tu mensaje</h1>
-                <p>Revisaremos tu solicitud y te responderemos por correo o por teléfono. Si es urgente, llámanos.</p>
+                <p>Revisaremos tu solicitud y te responderemos por correo o por teléfono.</p>
                 <div class="hero-actions">
                     <a href="index.html" class="btn btn-primary">Volver al inicio</a>
-                    <a href="tel:+34TELEFONO" class="btn btn-outline">Llamar ahora</a>
                 </div>
             </div>
         </div>
@@ -113,7 +101,6 @@
                     <address>
                         <span>Caservi Mantenimientos Generales SL</span>
                         <span>C/ Manuel Maroto 62, bajo · 28053 Madrid</span>
-                        <a href="tel:+34TELEFONO">[TELÉFONO]</a>
                         <a href="mailto:caservi@caservi.es">caservi@caservi.es</a>
                     </address>
                 </div>
@@ -130,11 +117,11 @@
         </div>
     </footer>
 
-    <section class="cookie-banner" id="cookieBanner" aria-labelledby="cookie-title" hidden>
+    <dialog class="cookie-banner" id="cookieBanner" aria-labelledby="cookie-title">
         <div class="plate cookie-card">
             <h2 class="cookie-title" id="cookie-title">Tu privacidad</h2>
             <p class="cookie-text">Solo guardamos en tu navegador la elección que hagas aquí. Si lo permites, cargaremos también el mapa de Google, que instala sus propias cookies. <a href="cookies.html">Política de cookies</a></p>
-            <div class="cookie-options" id="cookieOptions" hidden>
+            <div class="cookie-options" id="cookieOptions">
                 <label class="cookie-opt">
                     <input type="checkbox" checked disabled>
                     <span><strong>Necesarias</strong>Recuerdan tu elección sobre cookies. Siempre activas.</span>
@@ -145,18 +132,14 @@
                 </label>
             </div>
             <div class="cookie-actions">
-                <button type="button" class="btn btn-primary" id="cookieReject">Rechazar</button>
-                <button type="button" class="btn btn-primary" id="cookieAccept">Aceptar</button>
-                <button type="button" class="btn btn-outline" id="cookieSave" hidden>Guardar selección</button>
-                <button type="button" class="cookie-settings-btn" id="cookieSettings" aria-expanded="false" aria-controls="cookieOptions">Configurar</button>
+                <button type="button" class="btn btn-primary" id="cookieReject">Rechazar todo</button>
+                <button type="button" class="btn btn-primary" id="cookieAccept">Aceptar todo</button>
+                <button type="button" class="btn btn-outline" id="cookieSave">Guardar selección</button>
+                <button type="button" class="btn btn-outline" id="cookieClose">Cancelar</button>
             </div>
         </div>
-    </section>
+    </dialog>
 
-    <div class="mobile-cta">
-        <a href="tel:+34TELEFONO" class="btn btn-on-dark"><svg class="icon" aria-hidden="true"><use href="img/icons.svg#i-phone"></use></svg>Llamar</a>
-        <a href="index.html#contacto" class="btn btn-primary">Pedir presupuesto</a>
-    </div>
 
     <script src="script.js" defer></script>
 </body>
