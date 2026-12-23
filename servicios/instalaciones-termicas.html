@@ -7,7 +7,7 @@
     <title>Instalaciones térmicas y calefacción en Madrid | Caservi</title>
     <meta name="description" content="Instalación y mantenimiento de calefacción, calderas y agua caliente sanitaria en edificios de Madrid, conforme al RITE. Pide presupuesto.">
     <link rel="canonical" href="https://caservi.es/servicios/instalaciones-termicas.html">
-    <meta name="theme-color" content="#1B2124">
+    <meta name="theme-color" content="#FFFFFF">
 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_ES">
@@ -99,17 +99,6 @@
 <body>
     <a href="#main-content" class="skip-link">Saltar al contenido</a>
 
-    <div class="topbar">
-        <div class="wrap">
-            <span>C/ Manuel Maroto 62, bajo · 28053 Madrid</span>
-            <div class="topbar-contact">
-                <!-- TODO(Caservi): teléfono real -->
-                <a href="tel:+34TELEFONO"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-phone"></use></svg>[TELÉFONO]</a>
-                <a href="mailto:caservi@caservi.es"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-mail"></use></svg>caservi@caservi.es</a>
-            </div>
-        </div>
-    </div>
-
     <header class="header" id="header">
         <div class="wrap">
             <nav class="nav" aria-label="Principal">
@@ -124,12 +113,13 @@
 
                 <div class="nav-menu" id="navMenu">
                     <ul class="nav-list">
+                        <li><a href="../index.html" class="nav-link">Inicio</a></li>
                         <li><a href="../index.html#servicios" class="nav-link">Servicios</a></li>
                         <li><a href="../index.html#empresa" class="nav-link">Empresa</a></li>
                         <li><a href="../index.html#certificaciones" class="nav-link">Certificaciones</a></li>
-                        <li><a href="../index.html#contacto" class="nav-link">Contacto</a></li>
+                        <li><a href="#contacto" class="nav-link">Contacto</a></li>
                     </ul>
-                    <a href="../index.html#contacto" class="btn btn-primary">Pedir presupuesto</a>
+                    <a href="#contacto" class="btn btn-primary">Pedir presupuesto <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-arrow"></use></svg></a>
                 </div>
             </nav>
         </div>
@@ -152,10 +142,9 @@
                     <p class="hero-lead">Instalamos y mantenemos calefacción, calderas y agua caliente sanitaria en edificios de viviendas, oficinas y locales. Es la actividad central de nuestro sistema de gestión certificado.</p>
                     <div class="hero-actions">
                         <a href="#contacto" class="btn btn-primary">Pedir presupuesto <svg class="icon icon-arrow" aria-hidden="true"><use href="../img/icons.svg#i-arrow"></use></svg></a>
-                        <a href="tel:+34TELEFONO" class="btn btn-outline"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-phone"></use></svg>Llamar ahora</a>
                     </div>
                 </div>
-                <img class="page-photo" src="../img/instalaciones-termicas-1200.webp" srcset="../img/instalaciones-termicas-640.webp 640w, ../img/instalaciones-termicas-800.webp 800w, ../img/instalaciones-termicas-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 45vw" width="1200" height="800" alt="Técnico revisando una caldera mural" fetchpriority="high">
+                <img class="page-photo" src="../img/instalaciones-termicas-1200.webp" srcset="../img/instalaciones-termicas-640.webp 640w, ../img/instalaciones-termicas-800.webp 800w, ../img/instalaciones-termicas-1200.webp 1200w" sizes="(max-width: 1000px) 100vw, 45vw" width="1200" height="800" alt="Técnico revisando una caldera mural" fetchpriority="high">
             </div>
         </section>
 
@@ -195,10 +184,10 @@
                         <h2>¿Hablamos de tu instalación?</h2>
                         <p>Cuéntanos qué necesitas y te preparamos un presupuesto por partidas.</p>
                         <a href="#contacto" class="btn btn-primary">Pedir presupuesto</a>
-                        <a href="tel:+34TELEFONO" class="btn btn-outline"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-phone"></use></svg>[TELÉFONO]</a>
                     </div>
                     <div class="plate">
-                        <div class="plate-head"><span class="plate-maker">Caservi</span><span class="label">Sistemas certificados</span></div>
+                        <div class="plate-head"><span class="plate-maker">Caservi</span><span class="label">ISO · 2023–2026</span></div>
+                        <a href="../index.html#certificaciones">Histórico de certificados</a>
                         <dl class="spec">
                             <div class="spec-row"><dt>Calidad</dt><dd>ISO 9001</dd></div>
                             <div class="spec-row"><dt>Ambiental</dt><dd>ISO 14001</dd></div>
@@ -231,10 +220,6 @@
                     <h2 class="section-title" id="contacto-title" style="margin-top:12px">Presupuesto de instalaciones térmicas</h2>
                     <div class="contact-lines">
                         <div class="contact-line">
-                            <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-phone"></use></svg>
-                            <div><span class="label">Teléfono</span><a href="tel:+34TELEFONO">[TELÉFONO]</a></div>
-                        </div>
-                        <div class="contact-line">
                             <svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-mail"></use></svg>
                             <div><span class="label">Correo</span><a href="mailto:caservi@caservi.es">caservi@caservi.es</a></div>
                         </div>
@@ -264,22 +249,22 @@
                             </div>
                             <div class="field">
                                 <label for="phone">Teléfono</label>
-                                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s\-]{9,}" required aria-describedby="phone-error">
+                                <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" pattern="\+?(?:[\s\(\)\-]*[0-9]){9,15}[\s\)]*" required aria-describedby="phone-error">
                                 <p class="field-error" id="phone-error" aria-live="polite"></p>
                             </div>
                             <div class="field field-full">
                                 <label for="email">Correo electrónico</label>
-                                <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+                                <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" required aria-describedby="email-error">
                                 <p class="field-error" id="email-error" aria-live="polite"></p>
                             </div>
                             <div class="field field-full">
                                 <label for="servicio">Servicio</label>
                                 <select id="servicio" name="servicio" required aria-describedby="servicio-error">
                                     <option value="" disabled>Elige una opción</option>
-                                    <option value="instalaciones-termicas" selected>Instalaciones térmicas (calefacción, ACS)</option>
+                                    <option value="instalaciones-termicas" selected>Instalaciones térmicas</option>
                                     <option value="climatizacion">Climatización</option>
                                     <option value="electricidad-baja-tension">Electricidad y baja tensión</option>
-                                    <option value="reformas-integrales">Reformas (albañilería, fontanería, aluminio, cerrajería)</option>
+                                    <option value="reformas-integrales">Reformas integrales</option>
                                     <option value="suministros">Suministro de material</option>
                                     <option value="otro">Otro / no lo tengo claro</option>
                                 </select>
@@ -298,7 +283,7 @@
                                 <p class="field-error" id="agree-error" aria-live="polite"></p>
                             </div>
                         </div>
-                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+                        <input type="text" name="_honey" tabindex="-1" autocomplete="off" hidden>
                         <input type="hidden" name="_next" value="https://caservi.es/gracias.html">
                         <input type="hidden" name="_subject" value="Nueva solicitud de presupuesto desde caservi.es">
                         <input type="hidden" name="_template" value="table">
@@ -333,7 +318,7 @@
                         <li><a href="../index.html#empresa">Por qué Caservi</a></li>
                         <li><a href="../index.html#certificaciones">Certificaciones ISO</a></li>
                         <li><a href="../index.html#preguntas">Preguntas frecuentes</a></li>
-                        <li><a href="../index.html#contacto">Contacto</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
                     </ul>
                 </div>
                 <div>
@@ -341,7 +326,6 @@
                     <address>
                         <span>Caservi Mantenimientos Generales SL</span>
                         <span>C/ Manuel Maroto 62, bajo · 28053 Madrid</span>
-                        <a href="tel:+34TELEFONO">[TELÉFONO]</a>
                         <a href="mailto:caservi@caservi.es">caservi@caservi.es</a>
                     </address>
                 </div>
@@ -358,11 +342,11 @@
         </div>
     </footer>
 
-    <section class="cookie-banner" id="cookieBanner" aria-labelledby="cookie-title" hidden>
+    <dialog class="cookie-banner" id="cookieBanner" aria-labelledby="cookie-title">
         <div class="plate cookie-card">
             <h2 class="cookie-title" id="cookie-title">Tu privacidad</h2>
             <p class="cookie-text">Solo guardamos en tu navegador la elección que hagas aquí. Si lo permites, cargaremos también el mapa de Google, que instala sus propias cookies. <a href="../cookies.html">Política de cookies</a></p>
-            <div class="cookie-options" id="cookieOptions" hidden>
+            <div class="cookie-options" id="cookieOptions">
                 <label class="cookie-opt">
                     <input type="checkbox" checked disabled>
                     <span><strong>Necesarias</strong>Recuerdan tu elección sobre cookies. Siempre activas.</span>
@@ -373,18 +357,14 @@
                 </label>
             </div>
             <div class="cookie-actions">
-                <button type="button" class="btn btn-primary" id="cookieReject">Rechazar</button>
-                <button type="button" class="btn btn-primary" id="cookieAccept">Aceptar</button>
-                <button type="button" class="btn btn-outline" id="cookieSave" hidden>Guardar selección</button>
-                <button type="button" class="cookie-settings-btn" id="cookieSettings" aria-expanded="false" aria-controls="cookieOptions">Configurar</button>
+                <button type="button" class="btn btn-primary" id="cookieReject">Rechazar todo</button>
+                <button type="button" class="btn btn-primary" id="cookieAccept">Aceptar todo</button>
+                <button type="button" class="btn btn-outline" id="cookieSave">Guardar selección</button>
+                <button type="button" class="btn btn-outline" id="cookieClose">Cancelar</button>
             </div>
         </div>
-    </section>
+    </dialog>
 
-    <div class="mobile-cta">
-        <a href="tel:+34TELEFONO" class="btn btn-on-dark"><svg class="icon" aria-hidden="true"><use href="../img/icons.svg#i-phone"></use></svg>Llamar</a>
-        <a href="../index.html#contacto" class="btn btn-primary">Pedir presupuesto</a>
-    </div>
 
     <script src="../script.js" defer></script>
 </body>

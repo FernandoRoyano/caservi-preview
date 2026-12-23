@@ -50,7 +50,7 @@
                 if (e.key === 'Tab') this.trapFocus(e);
             });
 
-            window.matchMedia('(min-width: 901px)').addEventListener('change', (mq) => {
+            window.matchMedia('(min-width: 1001px)').addEventListener('change', (mq) => {
                 if (mq.matches) this.close(false);
             });
         },
@@ -118,8 +118,32 @@
     };
 
     // ===========================================
-    // APARICIÓN AL HACER SCROLL
+    // Galería manual: solo se descarga la foto solicitada.
     // ===========================================
+    const Gallery = {
+        init() {
+            const controls = $('.gallery');
+            if (!controls) return;
+            const photos = $$('.svc');
+            const img = $('.hero-photo');
+            const caption = $('a', controls);
+            let index = 0;
+            controls.hidden = false;
+            $$('button', controls).forEach((button, direction) => {
+                button.addEventListener('click', () => {
+                    index = (index + (direction ? 1 : -1) + photos.length) % photos.length;
+                    const card = photos[index];
+                    const path = `img/${card.dataset.photo}`;
+                    img.srcset = [640, 800, 1200].map(w => `${path}-${w}.webp ${w}w`).join(', ');
+                    img.src = `${path}-1200.webp`;
+                    img.alt = '';
+                    caption.href = card.href;
+                    caption.textContent = $('h3', card).textContent;
+                });
+            });
+        }
+    };
+
     const Reveal = {
         init() {
             const items = $$('.reveal');
@@ -158,7 +182,7 @@
                 agree: 'Acepta la política de privacidad para poder enviar el formulario.'
             },
             typeMismatch: 'Revisa el correo: debe tener el formato nombre@dominio.es.',
-            patternMismatch: 'Revisa el teléfono: usa al menos 9 cifras.'
+            patternMismatch: 'Escribe entre 9 y 15 cifras, por ejemplo 612 345 678.'
         },
 
         init() {
@@ -166,7 +190,7 @@
             if (!form) return;
             form.setAttribute('novalidate', '');
 
-            const fields = $$('input:not([type="hidden"]), select, textarea', form);
+            const fields = $$('[required]', form);
 
             fields.forEach(field => {
                 field.addEventListener('blur', () => this.validate(field));
@@ -188,7 +212,7 @@
             const v = field.validity;
             let message = '';
 
-            if (v.valueMissing) message = this.messages.valueMissing[field.name] || 'Este campo es obligatorio.';
+            if (v.valueMissing || !field.value.trim()) message = this.messages.valueMissing[field.name] || 'Este campo es obligatorio.';
             else if (v.typeMismatch) message = this.messages.typeMismatch;
             else if (v.patternMismatch) message = this.messages.patternMismatch;
 
@@ -210,8 +234,10 @@
     const MapFacade = {
         init() {
             $$('[data-map-src]').forEach(container => {
-                const button = $('button', container);
-                if (button) button.addEventListener('click', () => this.load(container, true));
+                this.placeholder = $('.map-load', container);
+                container.addEventListener('click', e => {
+                    if (e.target.closest('button')) this.load(container, true);
+                });
             });
         },
 
@@ -227,8 +253,11 @@
             if (focus) iframe.focus();
         },
 
-        loadAll() {
-            $$('[data-map-src]').forEach(container => this.load(container));
+        update(allowed) {
+            $$('[data-map-src]').forEach(container => {
+                if (allowed) this.load(container);
+                else if ($('iframe', container)) container.replaceChildren(this.placeholder);
+            });
         }
     };
 
@@ -242,24 +271,18 @@
         init() {
             this.banner = $('#cookieBanner');
             if (!this.banner) return;
-            this.options = $('#cookieOptions');
             this.mapsInput = $('#cookieMaps');
-            this.settingsBtn = $('#cookieSettings');
-            this.saveBtn = $('#cookieSave');
 
             $('#cookieAccept').addEventListener('click', () => this.save({ maps: true }));
             $('#cookieReject').addEventListener('click', () => this.save({ maps: false }));
-            this.saveBtn.addEventListener('click', () => this.save({ maps: this.mapsInput.checked }));
-            this.settingsBtn.addEventListener('click', () => this.toggleOptions());
-
-            $$('[data-cookie-settings]').forEach(btn => btn.addEventListener('click', () => this.open(true)));
-
-            const consent = this.read();
-            if (!consent) {
-                this.open(false);
-            } else if (consent.maps) {
-                MapFacade.loadAll();
-            }
+            $('#cookieSave').addEventListener('click', () => this.save({ maps: this.mapsInput.checked }));
+            $('#cookieClose').addEventListener('click', () => this.banner.close());
+            this.allowed = this.read()?.maps === true;
+            MapFacade.update(this.allowed);
+            $$('[data-cookie-settings]').forEach(btn => btn.addEventListener('click', () => {
+                this.mapsInput.checked = this.allowed;
+                this.banner.showModal();
+            }));
         },
 
         read() {
@@ -276,25 +299,9 @@
             } catch (e) {
                 // Sin almacenamiento disponible: la elección vale solo para esta visita
             }
-            if (consent.maps) MapFacade.loadAll();
-            this.banner.hidden = true;
-        },
-
-        open(withOptions) {
-            const consent = this.read();
-            this.mapsInput.checked = !!(consent && consent.maps);
-            this.banner.hidden = false;
-            this.toggleOptions(withOptions);
-            if (withOptions) this.mapsInput.focus();
-        },
-
-        toggleOptions(force) {
-            const show = typeof force === 'boolean' ? force : this.options.hidden;
-            this.options.hidden = !show;
-            this.saveBtn.hidden = !show;
-            this.settingsBtn.hidden = show;
-            this.settingsBtn.setAttribute('aria-expanded', String(show));
-            if (show && typeof force !== 'boolean') this.mapsInput.focus();
+            this.allowed = consent.maps;
+            MapFacade.update(this.allowed);
+            this.banner.close();
         }
     };
 
@@ -314,6 +321,7 @@
         Header.init();
         MobileMenu.init();
         ActiveLink.init();
+        Gallery.init();
         Reveal.init();
         ContactForm.init();
         MapFacade.init();
